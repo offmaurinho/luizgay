@@ -48,6 +48,13 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => <AntDesign name="customerservice" size={24} color="grey" />,
         }}
       />
+      <Tabs.Screen
+        name="formulario"
+        options={{
+          title: 'Formulario',
+          tabBarIcon: ({ color }) => <AntDesign name="filetext1" size={24} color="grey" />,
+        }}
+      />
     </Tabs>
     
   );
