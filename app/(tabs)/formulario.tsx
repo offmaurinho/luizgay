@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View, SafeAreaView, TouchableOpacity, ImageBackground, TextInput } from 'react-native';
+import { supabase} from '../../src/supabaseClient';
 
 export default function App(){
     const [textNome, setNome] = useState('');
