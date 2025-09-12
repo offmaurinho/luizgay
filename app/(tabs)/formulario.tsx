@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View, SafeAreaView, TouchableOpacity, ImageBackground, TextInput } from 'react-native';
 import { supabase} from '../../src/supabaseClient';
+import Toast  from 'react-native-toast-message';
 
 export default function App(){
     const [textNome, setNome] = useState('');
@@ -13,8 +14,30 @@ export default function App(){
         msg : textMsg
     }
 
-    const enviar =()=>{
-        window.alert(textNome+' '+textEmail+' '+textMsg);
+    const enviarDados = async () =>{
+        const {data, error} = await supabase
+            .from('contato')
+            .insert([
+                {nome: dados.nome, email: dados.email, msg: dados.msg}
+            ])
+            .select();
+
+        if(dados.email === ""){
+            Toast.show({
+                type: "error",
+                text1: "Erro!",
+                text2: "Erro ao cadastrar"
+            });
+        }else{
+            Toast.show({
+                type: "success",
+                text1: "Sucesso!",
+                text2: "Dados gravados com sucesso"
+            });
+            setNome('');
+            setEmail('');
+            setMsg('');
+        }
     }
     return(
         <ImageBackground>
@@ -39,9 +62,10 @@ export default function App(){
                     onChangeText={setMsg}
                     placeholder='Digite sua mensagem'
                 />
-                <TouchableOpacity style={styles.botao} onPress={enviar}>
+                <TouchableOpacity style={styles.botao} onPress={enviarDados}>
                     Enviar
                 </TouchableOpacity>
+                <Toast />   
             </SafeAreaView>
         </ImageBackground>
     );
