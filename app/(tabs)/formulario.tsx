@@ -4,8 +4,16 @@ import { StyleSheet, Text, View, SafeAreaView, TouchableOpacity, ImageBackground
 export default function App(){
     const [textNome, setNome] = useState('');
     const [textEmail, setEmail] = useState('');
+    const [textMsg, setMsg] = useState('');
+
+    const dados = {
+        nome: textNome,
+        email: textEmail,
+        msg : textMsg
+    }
+
     const enviar =()=>{
-        window.alert(textNome+''+textEmail);
+        window.alert(textNome+' '+textEmail+' '+textMsg);
     }
     return(
         <ImageBackground>
@@ -22,7 +30,13 @@ export default function App(){
                     style={styles.campoTexto}
                     value={textEmail}
                     onChangeText={setEmail}
-                    placeholder='Informe seu nome'
+                    placeholder='Informe seu email'
+                />
+                <TextInput
+                    style={styles.campoTexto}
+                    value={textMsg}
+                    onChangeText={setMsg}
+                    placeholder='Digite sua mensagem'
                 />
                 <TouchableOpacity style={styles.botao} onPress={enviar}>
                     Enviar
